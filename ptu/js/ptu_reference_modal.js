@@ -672,7 +672,11 @@ function renderItemDetails(item) {
 
 function renderFeatureDetails(feature) {
   const prerequisiteFields = Object.entries(feature)
-    .filter(([key, value]) => /prerequisites$/i.test(key) && !isBlank(value));
+    .filter(([key, value]) => /prerequisites(?: \(alternative\))?$/i.test(key) && !isBlank(value))
+    .sort(([a], [b]) => {
+      const priority = key => /^prerequisites$/i.test(key) ? 0 : /^prerequisites \(alternative\)$/i.test(key) ? 1 : 2;
+      return priority(a) - priority(b);
+    });
   const summary = renderSummaryGrid([
     ["Frequency", feature.Frequency],
     ["Action", feature.Action],
@@ -682,12 +686,14 @@ function renderFeatureDetails(feature) {
     ["Class", feature.Class],
     ["Branch", normalizeKey(feature.Branch) === "default" ? "" : feature.Branch]
   ]);
-  const prerequisites = prerequisiteFields.length
-    ? renderPanel("Prerequisites", prerequisiteFields.map(([key, value]) => {
+  const alternativePrerequisites = prerequisiteFields.filter(([key]) => /^prerequisites \(alternative\)$/i.test(key));
+  const standardPrerequisites = prerequisiteFields.filter(([key]) => !/^prerequisites \(alternative\)$/i.test(key));
+  const prerequisites = (standardPrerequisites.length
+    ? renderPanel("Prerequisites", standardPrerequisites.map(([key, value]) => {
       const label = /^prerequisites$/i.test(key) ? "" : `<strong>${escapeHtml(key)}:</strong> `;
       return `<div>${label}${renderRichText(value, true)}</div>`;
     }).join(""))
-    : "";
+    : "") + alternativePrerequisites.map(([key, value]) => renderPanel(key, renderRichText(value, true))).join("");
   const effects = Object.entries(feature)
     .filter(([key, value]) => /^(?:effect|rank \d+ effect|special)$/i.test(key) && !isBlank(value))
     .map(([key, value]) => renderPanel(key, renderReferenceGenericValue(value)))

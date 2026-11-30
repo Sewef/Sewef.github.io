@@ -23,7 +23,7 @@
         "Name": "Master Ball",
         "Modifier": "-100 / +20",
         "Special": "Incredibly Rare. Worth at least ₽300,000. Sold nowhere.",
-        "Price": 800
+        "Price": 300000
       },
       {
         "Name": "Safari Ball",
@@ -942,7 +942,7 @@
     ],
     "Herbs": [
       {
-        "Name": "Energy Root*",
+        "Name": "Energy Root",
         "Effect": "Heals 70 Hit Points – Repulsive",
         "Price": 500,
         "Note": "Energy Roots can be grown and harvested like Herbs, but are not Snack Items."
@@ -1068,7 +1068,7 @@
         "Price": "₽150 (Regular) or ₽1000 (Waterproof)"
       },
       {
-        "Name": "Flashlight:",
+        "Name": "Flashlight",
         "Effect": "For, you know, seeing. In the dark. Yes.",
         "Price": "₽200 (Regular) or ₽600 (Waterproof)"
       },

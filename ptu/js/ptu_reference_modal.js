@@ -1,5 +1,6 @@
 import { DAMAGE_BASE_TABLE } from "/ptu/js/json_moves.js";
 import { renderShowHideBlock } from "/ptu/js/helpers.js";
+import { addItemImage } from "/ptu/js/item_images.js";
 
 const DATA_BASE = "/ptu/data";
 const REFERENCE_TYPES = ["move", "ability", "capability", "status", "edge", "pokeedge", "item", "feature", "keyword", "abilitykeyword"];
@@ -169,6 +170,7 @@ export async function openReferenceModal(typeRaw, nameRaw) {
   const bodyEl = document.querySelector("#moveAbilityModalBody");
   if (!modal || !labelEl || !bodyEl) return;
 
+  labelEl.itemImageRequest = null;
   labelEl.textContent = `${titleCase(type)} — ${name}`;
   bodyEl.innerHTML = `<p class="text-muted mb-0">Loading...</p>`;
   modal.show();
@@ -176,6 +178,8 @@ export async function openReferenceModal(typeRaw, nameRaw) {
   const entry = await findEntry(type, name);
   const display = getDisplayName(type, entry, name);
   labelEl.innerHTML = renderReferenceTitle(type, display, entry);
+  if (type === "item") addItemImage(labelEl, entry?.Name || display);
+  else labelEl.itemImageRequest = null;
   bodyEl.innerHTML = renderDetails(type, entry, name);
   modal.handleUpdate?.();
 }
